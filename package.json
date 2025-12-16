@@ -1,6 +1,6 @@
 {
 	"name": "monaco-editor",
-	"version": "0.55.1",
+	"version": "1.0.0",
 	"vscodeRef": "86f5a62f058e3905f74a9fa65d04b2f3b533408e",
 	"private": true,
 	"description": "A browser based code editor",
@@ -29,7 +29,7 @@
 		"update-actions": "pin-github-action ./.github/workflows/website.yml",
 		"watch": "tsc -w -p ./src",
 		"build-all": "npm run build-lsp && npm run build-monaco-editor && npm run package-for-smoketest",
-		"build": "npm run build-lsp && npm run build-monaco-editor",
+		"build": "tsc --project tsconfig.json",
 		"build-monaco-editor": "ts-node ./build/build-monaco-editor",
 		"build-lsp": "cd monaco-lsp-client && npm install && npm run build"
 	},
@@ -47,6 +47,14 @@
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/microsoft/monaco-editor"
+	},
+	"dependencies": {
+		"react": "^18.2.0",
+		"react-dom": "^18.2.0",
+		"@shadcn/ui": "^1.0.0",
+		"tailwindcss": "^3.3.0",
+		"antd": "^4.28.3",
+		"magic-ui": "^1.0.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.56.1",
